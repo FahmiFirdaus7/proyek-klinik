@@ -1,0 +1,47 @@
+# hostnamectl
+ Static hostname: kel01.lab
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: 794bc97d559d4bbf8bbcf84ca0566710
+         Boot ID: 514fe5e9717441cd88fab26a6d68ab5e
+  Virtualization: oracle
+Operating System: Ubuntu 26.04.1 LTS
+          Kernel: Linux 7.0.0-44-generic
+    Architecture: x86-64
+ Hardware Vendor: innotek GmbH
+  Hardware Model: VirtualBox
+Hardware Version: 1.2
+Firmware Version: VirtualBox
+   Firmware Date: Fri 2006-12-01
+    Firmware Age: 19y 11month 4w 1d
+
+# ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe5e:c5d6/64 fe80::a00:27ff:fe5e:c5d6/64 
+enp0s8           UP             192.168.56.11/24 fe80::a00:27ff:fe48:c16/64 
+docker0          DOWN           172.17.0.1/16 
+
+# OS dan kernel
+Distributor ID:	Ubuntu
+Description:	Ubuntu 26.04.1 LTS
+Release:	26.04
+Codename:	resolute
+7.0.0-44-generic
+
+# /etc/hosts
+127.0.0.1 localhost
+127.0.1.1 kel-1.lab kel01
+
+
+# The following lines are desirable for IPv6 capable hosts
+::1     ip6-localhost ip6-loopback
+fe00::0 ip6-localnet
+ff00::0 ip6-mcastprefix
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+
+# SSH efektif
+port 55
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication yes
