@@ -1,0 +1,61 @@
+dimas@srv-klinik-kel01:~$ openssl x509 -in /etc/nginx/ssl/kel01.lab.crt -text -noout
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            3d:f5:9e:9e:17:89:1c:e6:f9:be:07:e8:48:f9:b3:4d:a3:43:e8:67
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C = ID, ST = Yogyakarta, L = Sleman, O = Klinik Pratama Kel01, OU = IT, CN = kel01.lab
+        Validity
+            Not Before: Nov 30 20:02:06 2026 GMT
+            Not After : Nov 30 20:02:06 2027 GMT
+        Subject: C = ID, ST = Yogyakarta, L = Sleman, O = Klinik Pratama Kel01, OU = IT, CN = kel01.lab
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:c2:71:3e:aa:b0:63:7d:d2:7d:f3:7c:bb:d9:42:
+                    a1:51:b7:f0:37:94:13:26:ce:a6:60:c1:45:63:c6:
+                    81:35:d1:dc:f0:42:45:b8:13:69:52:65:a4:80:4d:
+                    14:c5:72:e9:bd:93:88:63:f5:4a:68:e5:5f:aa:cd:
+                    f3:3c:10:45:6d:be:73:27:8e:fd:12:8f:d8:fb:a9:
+                    e5:be:e9:2f:68:0c:17:29:a9:29:48:ce:09:5f:1d:
+                    d5:3f:b7:54:a3:95:bf:7c:c4:4c:d9:8a:04:10:70:
+                    0c:00:5d:7c:67:e2:fa:fc:26:63:6d:aa:ab:22:ed:
+                    32:3f:50:f2:07:8b:61:49:28:0f:67:37:a9:4f:62:
+                    4c:4c:d8:4f:5e:ea:10:64:b8:99:9a:87:ef:d2:45:
+                    34:25:0f:57:50:e2:e6:34:91:41:e5:3c:1b:19:c1:
+                    da:a7:4f:67:78:74:62:58:95:d3:c3:92:81:12:0b:
+                    78:1c:b8:a6:f6:e9:dd:8e:97:7c:c5:ea:6d:90:df:
+                    fa:96:ca:8a:50:52:8f:be:d7:ce:0b:76:9e:d8:6b:
+                    e5:99:44:61:8e:44:27:71:de:f9:f8:ed:92:27:1f:
+                    7d:11:49:d7:7e:65:89:be:fc:74:fe:e5:17:66:e9:
+                    35:80:bb:ee:db:76:bb:13:c8:7a:d6:b1:6b:10:da:
+                    b8:5b
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Subject Key Identifier:
+                5A:77:41:7B:66:76:33:40:8B:3E:23:7B:84:9B:41:91:FC:6B:6D:A1
+            X509v3 Authority Key Identifier:
+                5A:77:41:7B:66:76:33:40:8B:3E:23:7B:84:9B:41:91:FC:6B:6D:A1
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+            X509v3 Subject Alternative Name:
+                DNS:kel01.lab, DNS:www.kel01.lab
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        79:15:68:16:fb:40:35:71:2a:62:be:a1:6d:55:60:3e:ca:d9:
+        b9:0b:45:2d:37:40:e5:c4:a5:d7:0a:5f:e3:f5:05:12:7d:b7:
+        a8:03:57:0f:49:c6:ac:24:24:22:22:34:60:6b:c8:91:ee:96:
+        35:ae:0a:96:e4:26:43:37:96:e7:25:0b:33:5b:55:6d:34:71:
+        6d:fb:34:00:9b:ad:ad:43:4b:ae:32:0f:c0:45:e2:76:17:21:
+        ca:67:52:c2:ae:db:14:83:66:19:b7:9b:08:09:eb:ae:56:68:
+        89:bd:38:df:57:89:0b:65:14:c5:6a:ad:a7:f4:5a:c1:51:57:
+        26:87:65:08:1a:39:41:4e:d7:ff:ee:ee:49:9f:85:a5:e4:13:
+        de:be:c8:e4:d3:9d:bb:a1:2f:85:69:c5:86:d8:ff:3a:ab:97:
+        1b:06:43:b9:b9:c9:b6:7c:81:1d:99:55:ee:e2:ef:e5:44:cd:
+        7c:f6:44:6d:a7:53:4a:57:56:10:49:c6:53:25:2e:68:5b:21:
+        bf:34:f7:18:07:f7:d9:d3:ae:c6:8b:ae:78:bd:21:8c:8f:9f:
+        8e:9c:b9:a4:0a:6f:27:55:e4:e3:1d:0f:e6:e9:22:d2:dd:34:
+        84:f3:3c:28:2d:82:d0:81:02:9e:86:84:2c:0a:7d:cd:7c:20:
+        d4:6f:22:c7
