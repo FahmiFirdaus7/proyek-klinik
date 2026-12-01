@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klinik Sehat Sentosa — Portal Administrasi & Pendaftaran</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-teal-500 selection:text-white">
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-xl bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-400 font-bold text-lg">+</div>
+        <div>
+          <h1 class="font-bold text-lg tracking-tight text-white">Klinik Sehat Sentosa</h1>
+          <p class="text-xs text-slate-400">Sistem Informasi Pelayanan &bull; Infrastruktur Kelompok 01</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">TLS 1.3 HTTPS</span>
+        <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/30">DNS: kel01.lab</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <section class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+      <h2 class="text-xl font-semibold text-white">Registrasi Pasien Rawat Jalan</h2>
+      <p class="text-sm text-slate-400 mt-1">Lengkapi data kunjungan untuk penerbitan nomor antrean poliklinik.</p>
+
+      <form id="form-daftar" class="mt-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">NIK Pasien</label>
+            <input type="text" id="nik" maxlength="16" placeholder="3404012345670001" required
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm text-white focus:border-teal-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Nama Lengkap</label>
+            <input type="text" id="nama" placeholder="Nama sesuai KTP" required
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm text-white focus:border-teal-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Poliklinik Tujuan</label>
+            <select id="poli" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm text-white focus:border-teal-500 focus:outline-none">
+              <option value="Poli Umum">Poli Umum &mdash; dr. Hendra Wijaya</option>
+              <option value="Poli Gigi">Poli Gigi &mdash; drg. Larasati</option>
+              <option value="Poli KIA">Poli KIA &mdash; Bidan Ratna</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Tanggal Kunjungan</label>
+            <input type="date" id="tgl" required
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm text-white focus:border-teal-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold py-3 text-sm transition cursor-pointer">
+          Terbitkan Tiket Antrean
+        </button>
+      </form>
+
+      <div id="tiket" class="hidden mt-6 rounded-xl bg-teal-500/10 border border-teal-500/30 p-5"></div>
+    </section>
+
+    <aside class="space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Status Node Server</h3>
+        <dl class="mt-4 space-y-3 text-sm">
+          <div class="flex justify-between"><dt class="text-slate-400">Hostname</dt><dd class="font-mono text-slate-200">srv-klinik-kel01</dd></div>
+          <div class="flex justify-between"><dt class="text-slate-400">IP Internal</dt><dd class="font-mono text-slate-200">172.16.0.4</dd></div>
+          <div class="flex justify-between"><dt class="text-slate-400">Web Engine</dt><dd class="font-mono text-teal-400">Nginx HTTPS</dd></div>
+          <div class="flex justify-between"><dt class="text-slate-400">Database</dt><dd class="font-mono text-slate-200">PostgreSQL (app_klinik)</dd></div>
+        </dl>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Subdomain Layanan</h3>
+        <ul class="mt-4 space-y-2.5 text-xs font-mono text-slate-300">
+          <li class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">https://kel01.lab &rarr; Portal Web</li>
+          <li class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">db.kel01.lab &rarr; PostgreSQL & Samba</li>
+          <li class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">mon.kel01.lab &rarr; Grafana Monitor</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    document.getElementById("form-daftar").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nik = document.getElementById("nik").value;
+      const nama = document.getElementById("nama").value;
+      const poli = document.getElementById("poli").value;
+      const tgl = document.getElementById("tgl").value;
+      const kode = "KSS-" + Math.floor(1000 + Math.random() * 9000);
+      const box = document.getElementById("tiket");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Registrasi Terkonfirmasi</span>
+          <span class="font-mono text-lg font-bold text-white">${kode}</span>
+        </div>
+        <p class="text-sm text-slate-200 mt-2"><strong>${nama}</strong> (NIK: ${nik})</p>
+        <p class="text-xs text-slate-400 mt-1">${poli} &bull; Jadwal: ${tgl}</p>
+      `;
+    });
+  </script>
+</body>
+</html>

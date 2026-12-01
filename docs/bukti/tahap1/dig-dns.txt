@@ -1,0 +1,68 @@
+dimas@srv-klinik-kel01:~$ dig @127.0.0.1 kel01.lab
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @127.0.0.1 kel01.lab
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1747
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 3a4352e6f3fc8fd9010000006b0eddff85fd046a9ec2fc90 (good)
+;; QUESTION SECTION:
+;kel01.lab.                     IN      A
+
+;; ANSWER SECTION:
+kel01.lab.              604800  IN      A       172.16.0.4
+
+;; Query time: 0 msec
+;; SERVER: 127.0.0.1#53(127.0.0.1) (UDP)
+;; WHEN: Tue Dec 01 14:47:27 UTC 2026
+;; MSG SIZE  rcvd: 82
+
+dimas@srv-klinik-kel01:~$ dig @127.0.0.1 db.kel01.lab
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @127.0.0.1 db.kel01.lab
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 3918
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: d6e50295d5e3bc46010000006b0ede0570195016a72633da (good)
+;; QUESTION SECTION:
+;db.kel01.lab.                  IN      A
+
+;; ANSWER SECTION:
+db.kel01.lab.           604800  IN      A       172.16.0.4
+
+;; Query time: 0 msec
+;; SERVER: 127.0.0.1#53(127.0.0.1) (UDP)
+;; WHEN: Tue Dec 01 14:47:33 UTC 2026
+;; MSG SIZE  rcvd: 85
+
+dimas@srv-klinik-kel01:~$ dig @127.0.0.1 mon.kel01.lab
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @127.0.0.1 mon.kel01.lab
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60380
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: abc125fc6b56ae24010000006b0ede0ba2bbe89663a326ab (good)
+;; QUESTION SECTION:
+;mon.kel01.lab.                 IN      A
+
+;; ANSWER SECTION:
+mon.kel01.lab.          604800  IN      A       172.16.0.4
+
+;; Query time: 0 msec
+;; SERVER: 127.0.0.1#53(127.0.0.1) (UDP)
+;; WHEN: Tue Dec 01 14:47:39 UTC 2026
+;; MSG SIZE  rcvd: 86

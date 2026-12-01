@@ -1,5 +1,10 @@
-Fetched 3,159 kB in 3s (916 kB/s)
+Hit:1 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Hit:3 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease
+Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1507 kB]
+Fetched 1633 kB in 0s (3685 kB/s)
 Reading package lists...
 Building dependency tree...
 Reading state information...
-1 package can be upgraded. Run 'apt list --upgradable' to see it.
+17 packages can be upgraded. Run 'apt list --upgradable' to see them.
