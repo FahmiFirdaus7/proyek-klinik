@@ -1,0 +1,5 @@
+dimas@srv-klinik-kel01:~$ curl -I http://kel01.lab
+curl: (6) Could not resolve host: kel01.lab
+
+dimas@srv-klinik-kel01:~$ curl -Ik https://kel01.lab
+curl: (6) Could not resolve host: kel01.lab
