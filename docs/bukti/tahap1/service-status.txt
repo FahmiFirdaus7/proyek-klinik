@@ -1,0 +1,29 @@
+dimas@srv-klinik-kel01:~$ systemctl status bind9 nginx --no-pager
+● named.service - BIND Domain Name Server
+     Loaded: loaded (/usr/lib/systemd/system/named.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-11-30 20:01:38 UTC; 18h ago
+       Docs: man:named(8)
+   Main PID: 9023 (named)
+     Status: "running"
+      Tasks: 8 (limit: 3853)
+     Memory: 23.0M (peak: 23.5M)
+        CPU: 128ms
+     CGroup: /system.slice/named.service
+             └─9023 /usr/sbin/named -f -u bind
+
+Warning: some journal files were not opened due to insufficient permissions.
+
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-11-30 20:02:32 UTC; 18h ago
+       Docs: man:nginx(8)
+   Main PID: 9240 (nginx)
+      Tasks: 3 (limit: 3853)
+     Memory: 4.2M (peak: 5.7M)
+        CPU: 494ms
+     CGroup: /system.slice/nginx.service
+             ├─9240 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             ├─9475 "nginx: worker process"
+             └─9476 "nginx: worker process"
+
+Warning: some journal files were not opened due to insufficient permissions.
