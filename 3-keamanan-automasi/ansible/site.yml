@@ -1,0 +1,95 @@
+---
+- name: Hardening Dasar dan Node Exporter Klinik Sehat Sentosa
+  hosts: klinik
+  become: true
+  tasks:
+    - name: Pastikan paket keamanan dan node_exporter terpasang
+      ansible.builtin.apt:
+        name:
+          - ufw
+          - fail2ban
+          - prometheus-node-exporter
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Terapkan konfigurasi SSH key-only
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/00-hardening.conf
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          PermitRootLogin no
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+          PubkeyAuthentication yes
+      notify: Reload SSH
+
+    - name: Terapkan konfigurasi Fail2ban systemd
+      ansible.builtin.copy:
+        dest: /etc/fail2ban/jail.local
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          [DEFAULT]
+          bantime = 10m
+          findtime = 10m
+          maxretry = 4
+          banaction = ufw
+          ignoreip = 127.0.0.1/8 ::1
+
+          [sshd]
+          enabled = true
+          port = ssh
+          backend = systemd
+      notify: Restart Fail2ban
+
+    - name: Pastikan layanan fail2ban dan node_exporter aktif
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        enabled: true
+        state: started
+      loop:
+        - fail2ban
+        - prometheus-node-exporter
+
+    - name: Set kebijakan default UFW
+      community.general.ufw:
+        direction: "{{ item.dir }}"
+        policy: "{{ item.pol }}"
+      loop:
+        - { dir: incoming, pol: deny }
+        - { dir: outgoing, pol: allow }
+
+    - name: Izinkan port SSH dan layanan klinik di UFW
+      community.general.ufw:
+        rule: allow
+        port: "{{ item.port }}"
+        proto: "{{ item.proto }}"
+      loop:
+        - { port: "22", proto: tcp }
+        - { port: "53", proto: tcp }
+        - { port: "53", proto: udp }
+        - { port: "443", proto: tcp }
+        - { port: "445", proto: tcp }
+        - { port: "3000", proto: tcp }
+        - { port: "9090", proto: tcp }
+        - { port: "9093", proto: tcp }
+        - { port: "9100", proto: tcp }
+
+    - name: Pastikan UFW dalam keadaan aktif
+      community.general.ufw:
+        state: enabled
+
+  handlers:
+    - name: Reload SSH
+      ansible.builtin.systemd:
+        name: ssh
+        state: reloaded
+
+    - name: Restart Fail2ban
+      ansible.builtin.systemd:
+        name: fail2ban
+        state: restarted
