@@ -3,111 +3,813 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Klinik Sehat Sentosa — Portal Administrasi & Pendaftaran</title>
+  <title>Portal Internal — Klinik Sehat Sentosa</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-teal-500 selection:text-white">
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-10">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="h-10 w-10 rounded-xl bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-400 font-bold text-lg">+</div>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+  <!-- ==================== VIEW 1: LOGIN ==================== -->
+  <section id="login-view" class="flex-1 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white border border-slate-200 rounded-xl shadow-sm p-8">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-lg">
+          +
+        </div>
         <div>
-          <h1 class="font-bold text-lg tracking-tight text-white">Klinik Sehat Sentosa</h1>
-          <p class="text-xs text-slate-400">Sistem Informasi Pelayanan &bull; Infrastruktur Kelompok 01</p>
+          <h1 class="text-lg font-bold tracking-tight text-slate-900">Klinik Sehat Sentosa</h1>
+          <p class="text-xs font-mono text-slate-500">INTERNAL PORTAL · kel01.lab</p>
         </div>
       </div>
-      <div class="flex items-center gap-2 text-xs font-medium">
-        <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">TLS 1.3 HTTPS</span>
-        <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/30">DNS: kel01.lab</span>
-      </div>
-    </div>
-  </header>
 
-  <main class="max-w-5xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
-    <section class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
-      <h2 class="text-xl font-semibold text-white">Registrasi Pasien Rawat Jalan</h2>
-      <p class="text-sm text-slate-400 mt-1">Lengkapi data kunjungan untuk penerbitan nomor antrean poliklinik.</p>
-
-      <form id="form-daftar" class="mt-6 space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">NIK Pasien</label>
-            <input type="text" id="nik" maxlength="16" placeholder="3404012345670001" required
-              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm text-white focus:border-teal-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Nama Lengkap</label>
-            <input type="text" id="nama" placeholder="Nama sesuai KTP" required
-              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm text-white focus:border-teal-500 focus:outline-none" />
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Username Staf</label>
+          <input type="text" id="login-username" required autocomplete="username"
+            placeholder="contoh: staf1 atau dokter1"
+            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+          <div class="relative">
+            <input type="password" id="login-password" required autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full pl-3.5 pr-11 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white" />
+            <button type="button" id="toggle-password-btn" onclick="togglePasswordVisibility()"
+              aria-label="Tampilkan password" title="Tampilkan password"
+              class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-700 focus:outline-none">
+              <!-- Eye icon (default: password hidden) -->
+              <svg id="eye-icon-show" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <!-- Eye-off icon (when password visible) -->
+              <svg id="eye-icon-hide" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+              </svg>
+            </button>
           </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Poliklinik Tujuan</label>
-            <select id="poli" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm text-white focus:border-teal-500 focus:outline-none">
-              <option value="Poli Umum">Poli Umum &mdash; dr. Hendra Wijaya</option>
-              <option value="Poli Gigi">Poli Gigi &mdash; drg. Larasati</option>
-              <option value="Poli KIA">Poli KIA &mdash; Bidan Ratna</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Tanggal Kunjungan</label>
-            <input type="date" id="tgl" required
-              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm text-white focus:border-teal-500 focus:outline-none" />
-          </div>
-        </div>
-
-        <button type="submit"
-          class="w-full rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold py-3 text-sm transition cursor-pointer">
-          Terbitkan Tiket Antrean
+        <div id="login-error" class="hidden px-3 py-2 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg"></div>
+        <button type="submit" id="login-btn"
+          class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-lg transition">
+          Masuk ke Sistem
         </button>
       </form>
 
-      <div id="tiket" class="hidden mt-6 rounded-xl bg-teal-500/10 border border-teal-500/30 p-5"></div>
-    </section>
+      <!-- Shortcut Demo Q&A -->
+      <div class="mt-6 pt-5 border-t border-slate-200">
+        <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Quick Fill Akun Demo:</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="fillDemo('staf1', 'klinik123')"
+            class="text-left p-2.5 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition">
+            <div class="text-xs font-semibold text-slate-800">Staf Pendaftaran</div>
+            <div class="text-[11px] font-mono text-slate-500">staf1 / klinik123</div>
+          </button>
+          <button type="button" onclick="fillDemo('dokter1', 'klinik123')"
+            class="text-left p-2.5 rounded-lg border border-slate-200 hover:border-sky-500 hover:bg-sky-50/50 transition">
+            <div class="text-xs font-semibold text-slate-800">Dokter / Medis</div>
+            <div class="text-[11px] font-mono text-slate-500">dokter1 / klinik123</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <aside class="space-y-6">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Status Node Server</h3>
-        <dl class="mt-4 space-y-3 text-sm">
-          <div class="flex justify-between"><dt class="text-slate-400">Hostname</dt><dd class="font-mono text-slate-200">srv-klinik-kel01</dd></div>
-          <div class="flex justify-between"><dt class="text-slate-400">IP Internal</dt><dd class="font-mono text-slate-200">172.16.0.4</dd></div>
-          <div class="flex justify-between"><dt class="text-slate-400">Web Engine</dt><dd class="font-mono text-teal-400">Nginx HTTPS</dd></div>
-          <div class="flex justify-between"><dt class="text-slate-400">Database</dt><dd class="font-mono text-slate-200">PostgreSQL (app_klinik)</dd></div>
-        </dl>
+  <!-- ==================== VIEW 2: APP SHELL ==================== -->
+  <div id="app-view" class="hidden flex-1 flex flex-col">
+    <!-- Top Navbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold">+</div>
+          <div>
+            <span class="font-bold text-sm sm:text-base text-slate-900">Klinik Sehat Sentosa</span>
+            <span class="hidden md:inline-block ml-2 text-xs font-mono px-2 py-0.5 bg-slate-100 text-slate-600 rounded">HTTPS · srv-klinik-kel01</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div id="nav-db-pill" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-slate-100 text-slate-600">
+            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span>Checking DB...</span>
+          </div>
+          <div class="text-right">
+            <div id="nav-user-name" class="text-xs font-semibold text-slate-800">-</div>
+            <div id="nav-user-role" class="text-[11px] font-mono uppercase text-emerald-700">-</div>
+          </div>
+          <button onclick="logout()"
+            class="px-3 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg transition">
+            Keluar
+          </button>
+        </div>
       </div>
 
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Subdomain Layanan</h3>
-        <ul class="mt-4 space-y-2.5 text-xs font-mono text-slate-300">
-          <li class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">https://kel01.lab &rarr; Portal Web</li>
-          <li class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">db.kel01.lab &rarr; PostgreSQL & Samba</li>
-          <li class="p-2.5 rounded-lg bg-slate-950 border border-slate-800">mon.kel01.lab &rarr; Grafana Monitor</li>
-        </ul>
+      <!-- Navigation Tabs -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-6 border-t border-slate-100">
+        <button onclick="switchTab('dashboard')" id="tab-btn-dashboard"
+          class="tab-btn py-3 text-xs sm:text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700">
+          Dashboard Ringkasan
+        </button>
+        <button onclick="switchTab('patients')" id="tab-btn-patients"
+          class="tab-btn py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+          Data Pasien
+        </button>
+        <button onclick="switchTab('visits')" id="tab-btn-visits"
+          class="tab-btn py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+          Kunjungan & Diagnosis
+        </button>
       </div>
-    </aside>
-  </main>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+
+      <!-- TAB 1: DASHBOARD -->
+      <div id="tab-dashboard" class="space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Pasien Terdaftar</div>
+            <div id="stat-total-patients" class="mt-2 text-3xl font-bold font-mono text-slate-900">0</div>
+            <div class="mt-1 text-xs text-slate-400">Data rekam medis aktif</div>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Kunjungan Hari Ini</div>
+            <div id="stat-visits-today" class="mt-2 text-3xl font-bold font-mono text-slate-900">0</div>
+            <div class="mt-1 text-xs text-slate-400">Total pendaftaran poli</div>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Antrean Menunggu</div>
+            <div id="stat-visits-waiting" class="mt-2 text-3xl font-bold font-mono text-amber-600">0</div>
+            <div class="mt-1 text-xs text-slate-400">Belum diperiksa dokter</div>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Status Database</div>
+            <div id="stat-db-status" class="mt-2 text-lg font-bold font-mono text-emerald-600">Connected</div>
+            <div id="stat-db-detail" class="mt-1 text-xs font-mono text-slate-500">127.0.0.1:5432</div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Antrean Terbaru -->
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Antrean Kunjungan Terbaru</h2>
+              <p class="text-xs text-slate-500">Alur real-time HTTPS → FastAPI → PostgreSQL</p>
+            </div>
+            <button onclick="refreshAll()" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">
+              Refresh Data
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-mono uppercase text-slate-500">
+                  <th class="py-3 px-4">No. RM</th>
+                  <th class="py-3 px-4">Nama Pasien</th>
+                  <th class="py-3 px-4">Poli & Dokter</th>
+                  <th class="py-3 px-4">Keluhan</th>
+                  <th class="py-3 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-visits-body" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DATA PASIEN -->
+      <div id="tab-patients" class="hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <input type="text" id="patient-search" oninput="searchPatients(this.value)"
+              placeholder="Cari nama pasien atau No. RM (misal: RM-2026)..."
+              class="w-full pl-3.5 pr-4 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <button onclick="openPatientModal()" data-role="pendaftaran"
+            class="role-only px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-lg transition">
+            + Tambah Pasien Baru
+          </button>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-mono uppercase text-slate-500">
+                  <th class="py-3 px-4">No. RM</th>
+                  <th class="py-3 px-4">NIK (Dummy)</th>
+                  <th class="py-3 px-4">Nama Lengkap</th>
+                  <th class="py-3 px-4">Tgl Lahir / JK</th>
+                  <th class="py-3 px-4">No. HP</th>
+                  <th class="py-3 px-4">Alamat</th>
+                  <th class="py-3 px-4 text-right role-only" data-role="pendaftaran">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="patients-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: KUNJUNGAN & DIAGNOSIS -->
+      <div id="tab-visits" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Daftar Kunjungan Pasien</h2>
+            <p class="text-xs text-slate-500">Pendaftaran membuat kunjungan; Dokter/Medis mengisi diagnosis.</p>
+          </div>
+          <button onclick="openVisitModal()" data-role="pendaftaran"
+            class="role-only px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-lg transition">
+            + Buat Kunjungan Baru
+          </button>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-mono uppercase text-slate-500">
+                  <th class="py-3 px-4">Waktu</th>
+                  <th class="py-3 px-4">Pasien</th>
+                  <th class="py-3 px-4">Poli / Dokter</th>
+                  <th class="py-3 px-4">Keluhan Awal</th>
+                  <th class="py-3 px-4">Diagnosis Dokter</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right role-only" data-role="medis">Tindakan Medis</th>
+                </tr>
+              </thead>
+              <tbody id="visits-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: TAMBAH / EDIT PASIEN ==================== -->
+  <div id="patient-modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-slate-200 max-w-lg w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 id="patient-modal-title" class="text-base font-bold text-slate-900">Tambah Pasien Baru</h3>
+        <button onclick="closeModal('patient-modal')" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <form id="patient-form" class="mt-4 space-y-3">
+        <input type="hidden" id="patient-id" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">No. Rekam Medis</label>
+            <input type="text" id="patient-rm" required placeholder="RM-2026-0004"
+              class="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">NIK (16 Digit Dummy)</label>
+            <input type="text" id="patient-nik" required maxlength="16" minlength="16" placeholder="3404010101990001"
+              class="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap Pasien</label>
+          <input type="text" id="patient-name" required placeholder="Budi Santoso"
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Lahir</label>
+            <input type="date" id="patient-birth" required
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Kelamin</label>
+            <select id="patient-gender" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">No. Telepon / HP</label>
+          <input type="text" id="patient-phone" placeholder="081234567890"
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat</label>
+          <textarea id="patient-address" rows="2" placeholder="Condongcatur, Depok, Sleman"
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"></textarea>
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-200">
+          <button type="button" onclick="closeModal('patient-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg">Simpan Pasien</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BUAT KUNJUNGAN ==================== -->
+  <div id="visit-modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 class="text-base font-bold text-slate-900">Daftarkan Kunjungan Poli</h3>
+        <button onclick="closeModal('visit-modal')" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <form id="visit-form" class="mt-4 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Pasien</label>
+          <select id="visit-patient-id" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Poli Tujuan</label>
+            <select id="visit-poly" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+              <option value="Poli Umum">Poli Umum</option>
+              <option value="Poli Gigi">Poli Gigi</option>
+              <option value="Poli KIA">Poli KIA</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Dokter Pemeriksa</label>
+            <input type="text" id="visit-doctor" required value="dr. Anjani Putri"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Keluhan Awal</label>
+          <textarea id="visit-complaint" rows="3" required placeholder="Demam 2 hari, pusing, nyeri tenggorokan..."
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"></textarea>
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-200">
+          <button type="button" onclick="closeModal('visit-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg">Masukkan Antrean</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: INPUT DIAGNOSIS DOKTER ==================== -->
+  <div id="diagnosis-modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 class="text-base font-bold text-slate-900">Catatan Diagnosis & Tindakan</h3>
+        <button onclick="closeModal('diagnosis-modal')" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <form id="diagnosis-form" class="mt-4 space-y-3">
+        <input type="hidden" id="diag-visit-id" />
+        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs space-y-1">
+          <div class="font-bold text-slate-800" id="diag-patient-info">-</div>
+          <div class="text-slate-600" id="diag-complaint-info">-</div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Diagnosis & Resep / Tindakan</label>
+          <textarea id="diag-text" rows="4" required placeholder="Contoh: ISPA ringan. Terapi Paracetamol 500mg 3x1, istirahat cukup."
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"></textarea>
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-200">
+          <button type="button" onclick="closeModal('diagnosis-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white rounded-lg">Simpan & Tandai Selesai</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script>
-    document.getElementById("form-daftar").addEventListener("submit", function (e) {
+    let currentUser = null;
+    let patientsCache = [];
+    let visitsCache = [];
+
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-600 text-white'
+        : 'bg-slate-900 text-white';
+      el.className = `${colors} px-4 py-2.5 rounded-lg shadow-lg text-xs font-medium transition-opacity`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+    }
+
+    function fillDemo(user, pass) {
+      document.getElementById('login-username').value = user;
+      document.getElementById('login-password').value = pass;
+      hideLoginError();
+    }
+
+    function setPasswordVisible(visible) {
+      const input = document.getElementById('login-password');
+      const btn = document.getElementById('toggle-password-btn');
+      const showIcon = document.getElementById('eye-icon-show');
+      const hideIcon = document.getElementById('eye-icon-hide');
+      input.type = visible ? 'text' : 'password';
+      showIcon.classList.toggle('hidden', visible);
+      hideIcon.classList.toggle('hidden', !visible);
+      const label = visible ? 'Sembunyikan password' : 'Tampilkan password';
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('login-password');
+      setPasswordVisible(input.type === 'password');
+    }
+
+    function showLoginError(msg) {
+      const el = document.getElementById('login-error');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function hideLoginError() {
+      const el = document.getElementById('login-error');
+      el.textContent = '';
+      el.classList.add('hidden');
+    }
+
+    let apiBase = window.location.protocol === 'file:' ? 'http://127.0.0.1:8000' : '';
+
+    async function doFetch(base, url, options) {
+      const res = await fetch(`${base}${url}`, {
+        credentials: base ? 'include' : 'same-origin',
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const contentType = res.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+      const data = isJson ? await res.json().catch(() => ({})) : null;
+      return { res, isJson, data };
+    }
+
+    async function apiFetch(url, options = {}) {
+      let result;
+      try {
+        result = await doFetch(apiBase, url, options);
+      } catch {
+        throw new Error('Tidak dapat terhubung ke server API. Pastikan FastAPI berjalan di port 8000.');
+      }
+
+      const isLocalDevAltPort =
+        !apiBase &&
+        ['localhost', '127.0.0.1'].includes(window.location.hostname) &&
+        window.location.port !== '8000';
+
+      if (isLocalDevAltPort && (!result.isJson || result.res.status === 404 || result.res.status === 405)) {
+        const fallbackBase = `http://${window.location.hostname}:8000`;
+        try {
+          result = await doFetch(fallbackBase, url, options);
+          apiBase = fallbackBase;
+        } catch {
+          throw new Error('Tidak dapat terhubung ke server API (http://' + window.location.hostname + ':8000).');
+        }
+      }
+
+      if (!result.res.ok) {
+        throw new Error(result.data?.detail || `Terjadi kesalahan pada server (${result.res.status})`);
+      }
+      return result.data || {};
+    }
+
+    // ==================== AUTH & INIT ====================
+    async function checkSession() {
+      try {
+        const user = await apiFetch('/api/me');
+        enterApp(user);
+      } catch {
+        document.getElementById('login-view').classList.remove('hidden');
+        document.getElementById('app-view').classList.add('hidden');
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const nik = document.getElementById("nik").value;
-      const nama = document.getElementById("nama").value;
-      const poli = document.getElementById("poli").value;
-      const tgl = document.getElementById("tgl").value;
-      const kode = "KSS-" + Math.floor(1000 + Math.random() * 9000);
-      const box = document.getElementById("tiket");
-      box.classList.remove("hidden");
-      box.innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Registrasi Terkonfirmasi</span>
-          <span class="font-mono text-lg font-bold text-white">${kode}</span>
-        </div>
-        <p class="text-sm text-slate-200 mt-2"><strong>${nama}</strong> (NIK: ${nik})</p>
-        <p class="text-xs text-slate-400 mt-1">${poli} &bull; Jadwal: ${tgl}</p>
-      `;
+      hideLoginError();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true;
+      btn.textContent = 'Memproses...';
+
+      try {
+        const data = await apiFetch('/api/login', {
+          method: 'POST',
+          body: JSON.stringify({ username, password })
+        });
+        showToast(`Selamat datang, ${data.user.full_name}`);
+        enterApp(data.user);
+      } catch (err) {
+        showLoginError(err.message);
+        showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk ke Sistem';
+      }
     });
+
+    async function logout() {
+      await apiFetch('/api/logout', { method: 'POST' }).catch(() => {});
+      currentUser = null;
+      document.getElementById('login-password').value = '';
+      setPasswordVisible(false);
+      hideLoginError();
+      document.getElementById('app-view').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+    }
+
+    function enterApp(user) {
+      currentUser = user;
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-view').classList.remove('hidden');
+      document.getElementById('nav-user-name').textContent = user.full_name;
+      document.getElementById('nav-user-role').textContent =
+        user.role === 'pendaftaran' ? 'ROLE: STAF PENDAFTARAN' : 'ROLE: DOKTER / MEDIS';
+
+      // Terapkan visibilitas elemen berbasis RBAC
+      document.querySelectorAll('.role-only').forEach(el => {
+        if (el.dataset.role === user.role) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      switchTab('dashboard');
+      refreshAll();
+    }
+
+    function switchTab(tabName) {
+      ['dashboard', 'patients', 'visits'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          btn.classList.add('border-emerald-600', 'text-emerald-700');
+          btn.classList.remove('border-transparent', 'text-slate-500');
+        } else {
+          btn.classList.remove('border-emerald-600', 'text-emerald-700');
+          btn.classList.add('border-transparent', 'text-slate-500');
+        }
+      });
+    }
+
+    async function refreshAll() {
+      await Promise.all([loadStats(), loadPatients(), loadVisits()]);
+    }
+
+    // ==================== STATS & DB INDICATOR ====================
+    async function loadStats() {
+      try {
+        const s = await apiFetch('/api/stats');
+        document.getElementById('stat-total-patients').textContent = s.total_patients;
+        document.getElementById('stat-visits-today').textContent = s.visits_today;
+        document.getElementById('stat-visits-waiting').textContent = s.visits_waiting;
+
+        const statusEl = document.getElementById('stat-db-status');
+        const detailEl = document.getElementById('stat-db-detail');
+        const pillEl = document.getElementById('nav-db-pill');
+
+        if (s.db_connected) {
+          statusEl.textContent = s.db_mode === 'MOCK' ? 'Mock Mode' : 'Connected';
+          statusEl.className = 'mt-2 text-lg font-bold font-mono text-emerald-600';
+          detailEl.textContent = `${s.db_host} (${s.latency_ms} ms)`;
+          pillEl.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-emerald-50 text-emerald-700 border border-emerald-200';
+          pillEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>PostgreSQL: ${s.db_mode === 'MOCK' ? 'MOCK' : 'OK'}</span>`;
+        } else {
+          statusEl.textContent = 'Disconnected';
+          statusEl.className = 'mt-2 text-lg font-bold font-mono text-rose-600';
+          detailEl.textContent = s.error || 'Menunggu PostgreSQL';
+          pillEl.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-rose-50 text-rose-700 border border-rose-200';
+          pillEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>PostgreSQL: OFF</span>`;
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // ==================== PATIENTS ====================
+    async function loadPatients(query = '') {
+      const data = await apiFetch(`/api/patients?q=${encodeURIComponent(query)}`);
+      patientsCache = data.patients;
+      const tbody = document.getElementById('patients-table-body');
+      const isPendaftaran = currentUser?.role === 'pendaftaran';
+
+      if (!patientsCache.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">Belum ada data pasien ditemukan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = patientsCache.map(p => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-mono text-xs font-semibold text-emerald-700">${esc(p.medical_record_no)}</td>
+          <td class="py-3 px-4 font-mono text-xs text-slate-600">${esc(p.nik)}</td>
+          <td class="py-3 px-4 font-semibold text-slate-900">${esc(p.full_name)}</td>
+          <td class="py-3 px-4 text-xs text-slate-600">${esc(p.birth_date)} · ${esc(p.gender)}</td>
+          <td class="py-3 px-4 text-xs text-slate-600">${esc(p.phone || '-')}</td>
+          <td class="py-3 px-4 text-xs text-slate-500 max-w-xs truncate">${esc(p.address || '-')}</td>
+          ${isPendaftaran ? `
+          <td class="py-3 px-4 text-right">
+            <button onclick="openPatientModal(${p.id})" class="px-2.5 py-1 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded">
+              Edit
+            </button>
+          </td>` : ''}
+        </tr>
+      `).join('');
+    }
+
+    let searchTimer;
+    function searchPatients(val) {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => loadPatients(val), 250);
+    }
+
+    function openPatientModal(id = null) {
+      const form = document.getElementById('patient-form');
+      form.reset();
+      document.getElementById('patient-id').value = id || '';
+      document.getElementById('patient-modal-title').textContent = id ? 'Edit Data Pasien' : 'Tambah Pasien Baru';
+
+      if (id) {
+        const p = patientsCache.find(x => x.id === id);
+        if (p) {
+          document.getElementById('patient-rm').value = p.medical_record_no;
+          document.getElementById('patient-nik').value = p.nik;
+          document.getElementById('patient-name').value = p.full_name;
+          document.getElementById('patient-birth').value = p.birth_date;
+          document.getElementById('patient-gender').value = p.gender;
+          document.getElementById('patient-phone').value = p.phone || '';
+          document.getElementById('patient-address').value = p.address || '';
+        }
+      } else {
+        const maxSeq = patientsCache.reduce((max, p) => {
+          const m = String(p.medical_record_no || '').match(/(\d+)$/);
+          return m ? Math.max(max, Number(m[1])) : max;
+        }, 0);
+        const nextNum = String(maxSeq + 1).padStart(4, '0');
+        document.getElementById('patient-rm').value = `RM-2026-${nextNum}`;
+      }
+      document.getElementById('patient-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('patient-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('patient-id').value;
+      const payload = {
+        medical_record_no: document.getElementById('patient-rm').value.trim(),
+        nik: document.getElementById('patient-nik').value.trim(),
+        full_name: document.getElementById('patient-name').value.trim(),
+        birth_date: document.getElementById('patient-birth').value,
+        gender: document.getElementById('patient-gender').value,
+        phone: document.getElementById('patient-phone').value.trim(),
+        address: document.getElementById('patient-address').value.trim(),
+      };
+      try {
+        if (id) {
+          await apiFetch(`/api/patients/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+          showToast('Data pasien berhasil diperbarui');
+        } else {
+          await apiFetch('/api/patients', { method: 'POST', body: JSON.stringify(payload) });
+          showToast('Pasien baru berhasil disimpan');
+        }
+        closeModal('patient-modal');
+        refreshAll();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    // ==================== VISITS & DIAGNOSIS ====================
+    async function loadVisits() {
+      const data = await apiFetch('/api/visits');
+      visitsCache = data.visits;
+      const isMedis = currentUser?.role === 'medis';
+
+      const dashBody = document.getElementById('dashboard-visits-body');
+      dashBody.innerHTML = visitsCache.slice(0, 5).map(v => `
+        <tr>
+          <td class="py-3 px-4 font-mono text-xs font-semibold text-emerald-700">${esc(v.medical_record_no)}</td>
+          <td class="py-3 px-4 font-medium text-slate-900">${esc(v.patient_name)}</td>
+          <td class="py-3 px-4 text-xs text-slate-600">${esc(v.poly)} · ${esc(v.doctor_name)}</td>
+          <td class="py-3 px-4 text-xs text-slate-600 max-w-xs truncate">${esc(v.complaint)}</td>
+          <td class="py-3 px-4">${statusBadge(v.status)}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">Belum ada kunjungan hari ini.</td></tr>`;
+
+      const tbody = document.getElementById('visits-table-body');
+      tbody.innerHTML = visitsCache.map(v => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-mono text-xs text-slate-500">${esc(v.visit_time)}</td>
+          <td class="py-3 px-4">
+            <div class="font-semibold text-slate-900">${esc(v.patient_name)}</div>
+            <div class="font-mono text-[11px] text-emerald-700">${esc(v.medical_record_no)}</div>
+          </td>
+          <td class="py-3 px-4 text-xs">
+            <div class="font-semibold text-slate-800">${esc(v.poly)}</div>
+            <div class="text-slate-500">${esc(v.doctor_name)}</div>
+          </td>
+          <td class="py-3 px-4 text-xs text-slate-700 max-w-xs">${esc(v.complaint)}</td>
+          <td class="py-3 px-4 text-xs text-slate-700 max-w-xs">${v.diagnosis ? esc(v.diagnosis) : '<span class="italic text-slate-400">Belum diisi</span>'}</td>
+          <td class="py-3 px-4">${statusBadge(v.status)}</td>
+          ${isMedis ? `
+          <td class="py-3 px-4 text-right">
+            <button onclick="openDiagnosisModal(${v.id})"
+              class="px-3 py-1.5 text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white rounded-lg">
+              ${v.status === 'Selesai' ? 'Ubah Diagnosis' : 'Isi Diagnosis'}
+            </button>
+          </td>` : ''}
+        </tr>
+      `).join('') || `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">Belum ada data kunjungan.</td></tr>`;
+    }
+
+    function statusBadge(status) {
+      if (status === 'Selesai') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Selesai</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Menunggu</span>`;
+    }
+
+    function openVisitModal() {
+      const sel = document.getElementById('visit-patient-id');
+      if (!patientsCache.length) {
+        showToast('Tambahkan data pasien terlebih dahulu', 'error');
+        return;
+      }
+      sel.innerHTML = patientsCache.map(p =>
+        `<option value="${p.id}">${esc(p.medical_record_no)} — ${esc(p.full_name)}</option>`
+      ).join('');
+      document.getElementById('visit-complaint').value = '';
+      document.getElementById('visit-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('visit-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        patient_id: Number(document.getElementById('visit-patient-id').value),
+        poly: document.getElementById('visit-poly').value,
+        doctor_name: document.getElementById('visit-doctor').value.trim(),
+        complaint: document.getElementById('visit-complaint').value.trim(),
+      };
+      try {
+        await apiFetch('/api/visits', { method: 'POST', body: JSON.stringify(payload) });
+        showToast('Kunjungan berhasil ditambahkan ke antrean');
+        closeModal('visit-modal');
+        refreshAll();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    function openDiagnosisModal(visitId) {
+      const v = visitsCache.find(x => x.id === visitId);
+      if (!v) return;
+      document.getElementById('diag-visit-id').value = v.id;
+      document.getElementById('diag-patient-info').textContent = `${v.medical_record_no} — ${v.patient_name} (${v.poly})`;
+      document.getElementById('diag-complaint-info').textContent = `Keluhan: ${v.complaint}`;
+      document.getElementById('diag-text').value = v.diagnosis || '';
+      document.getElementById('diagnosis-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('diagnosis-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const visitId = document.getElementById('diag-visit-id').value;
+      const diagnosis = document.getElementById('diag-text').value.trim();
+      try {
+        await apiFetch(`/api/visits/${visitId}/diagnosis`, {
+          method: 'PATCH',
+          body: JSON.stringify({ diagnosis })
+        });
+        showToast('Diagnosis disimpan & kunjungan selesai');
+        closeModal('diagnosis-modal');
+        refreshAll();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    checkSession();
   </script>
 </body>
 </html>
