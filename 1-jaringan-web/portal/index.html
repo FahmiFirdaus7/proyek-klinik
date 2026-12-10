@@ -39,11 +39,24 @@
         </div>
       </div>
 
+      <!-- Auth Mode Tabs -->
+      <div class="grid grid-cols-2 gap-1 p-1 mb-5 bg-slate-100 rounded-lg">
+        <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')"
+          class="py-2 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition">
+          Masuk
+        </button>
+        <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')"
+          class="py-2 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800 transition">
+          Daftar Akun
+        </button>
+      </div>
+
+      <!-- FORM LOGIN -->
       <form id="login-form" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Username Staf</label>
           <input type="text" id="login-username" required autocomplete="username"
-            placeholder="contoh: staf1 atau dokter1"
+            placeholder="Masukkan username"
             class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white" />
         </div>
         <div>
@@ -52,7 +65,8 @@
             <input type="password" id="login-password" required autocomplete="current-password"
               placeholder="••••••••"
               class="w-full pl-3.5 pr-11 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white" />
-            <button type="button" id="toggle-password-btn" onclick="togglePasswordVisibility()"
+            <button type="button" id="toggle-password-btn"
+              onclick="togglePasswordVisibility('login-password', 'eye-icon-show', 'eye-icon-hide', 'toggle-password-btn')"
               aria-label="Tampilkan password" title="Tampilkan password"
               class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-700 focus:outline-none">
               <!-- Eye icon (default: password hidden) -->
@@ -74,22 +88,54 @@
         </button>
       </form>
 
-      <!-- Shortcut Demo Q&A -->
-      <div class="mt-6 pt-5 border-t border-slate-200">
-        <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Quick Fill Akun Demo:</p>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="fillDemo('staf1', 'klinik123')"
-            class="text-left p-2.5 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition">
-            <div class="text-xs font-semibold text-slate-800">Staf Pendaftaran</div>
-            <div class="text-[11px] font-mono text-slate-500">staf1 / klinik123</div>
-          </button>
-          <button type="button" onclick="fillDemo('dokter1', 'klinik123')"
-            class="text-left p-2.5 rounded-lg border border-slate-200 hover:border-sky-500 hover:bg-sky-50/50 transition">
-            <div class="text-xs font-semibold text-slate-800">Dokter / Medis</div>
-            <div class="text-[11px] font-mono text-slate-500">dokter1 / klinik123</div>
-          </button>
+      <!-- FORM REGISTER -->
+      <form id="register-form" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nama Lengkap</label>
+          <input type="text" id="register-fullname" required minlength="2" maxlength="100"
+            placeholder="contoh: dr. Anjani Putri"
+            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white" />
         </div>
-      </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Username</label>
+          <input type="text" id="register-username" required minlength="3" maxlength="50" autocomplete="username"
+            placeholder="Minimal 3 karakter"
+            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Role / Jabatan</label>
+          <select id="register-role" required
+            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white">
+            <option value="pendaftaran">Staf Pendaftaran</option>
+            <option value="medis">Dokter / Medis</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+          <div class="relative">
+            <input type="password" id="register-password" required minlength="6" autocomplete="new-password"
+              placeholder="Minimal 6 karakter"
+              class="w-full pl-3.5 pr-11 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white" />
+            <button type="button" id="toggle-register-password-btn"
+              onclick="togglePasswordVisibility('register-password', 'reg-eye-icon-show', 'reg-eye-icon-hide', 'toggle-register-password-btn')"
+              aria-label="Tampilkan password" title="Tampilkan password"
+              class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-700 focus:outline-none">
+              <svg id="reg-eye-icon-show" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <svg id="reg-eye-icon-hide" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="register-error" class="hidden px-3 py-2 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg"></div>
+        <button type="submit" id="register-btn"
+          class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-lg transition">
+          Daftar Akun
+        </button>
+      </form>
     </div>
   </section>
 
@@ -412,17 +458,38 @@
       setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
     }
 
-    function fillDemo(user, pass) {
-      document.getElementById('login-username').value = user;
-      document.getElementById('login-password').value = pass;
-      hideLoginError();
+    function switchAuthMode(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+      document.getElementById('register-form').classList.toggle('hidden', isLogin);
+
+      const loginTab = document.getElementById('auth-tab-login');
+      const regTab = document.getElementById('auth-tab-register');
+      if (isLogin) {
+        loginTab.className = 'py-2 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition';
+        regTab.className = 'py-2 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800 transition';
+      } else {
+        regTab.className = 'py-2 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition';
+        loginTab.className = 'py-2 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800 transition';
+      }
+
+      hideAuthError('login-error');
+      hideAuthError('register-error');
+      setPasswordVisible(false, 'login-password', 'eye-icon-show', 'eye-icon-hide', 'toggle-password-btn');
+      setPasswordVisible(false, 'register-password', 'reg-eye-icon-show', 'reg-eye-icon-hide', 'toggle-register-password-btn');
     }
 
-    function setPasswordVisible(visible) {
-      const input = document.getElementById('login-password');
-      const btn = document.getElementById('toggle-password-btn');
-      const showIcon = document.getElementById('eye-icon-show');
-      const hideIcon = document.getElementById('eye-icon-hide');
+    function setPasswordVisible(
+      visible,
+      inputId = 'login-password',
+      showIconId = 'eye-icon-show',
+      hideIconId = 'eye-icon-hide',
+      btnId = 'toggle-password-btn'
+    ) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      const showIcon = document.getElementById(showIconId);
+      const hideIcon = document.getElementById(hideIconId);
       input.type = visible ? 'text' : 'password';
       showIcon.classList.toggle('hidden', visible);
       hideIcon.classList.toggle('hidden', !visible);
@@ -431,19 +498,24 @@
       btn.setAttribute('title', label);
     }
 
-    function togglePasswordVisibility() {
-      const input = document.getElementById('login-password');
-      setPasswordVisible(input.type === 'password');
+    function togglePasswordVisibility(
+      inputId = 'login-password',
+      showIconId = 'eye-icon-show',
+      hideIconId = 'eye-icon-hide',
+      btnId = 'toggle-password-btn'
+    ) {
+      const input = document.getElementById(inputId);
+      setPasswordVisible(input.type === 'password', inputId, showIconId, hideIconId, btnId);
     }
 
-    function showLoginError(msg) {
-      const el = document.getElementById('login-error');
+    function showAuthError(elId, msg) {
+      const el = document.getElementById(elId);
       el.textContent = msg;
       el.classList.remove('hidden');
     }
 
-    function hideLoginError() {
-      const el = document.getElementById('login-error');
+    function hideAuthError(elId) {
+      const el = document.getElementById(elId);
       el.textContent = '';
       el.classList.add('hidden');
     }
@@ -504,7 +576,7 @@
 
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      hideLoginError();
+      hideAuthError('login-error');
       const username = document.getElementById('login-username').value.trim();
       const password = document.getElementById('login-password').value;
       const btn = document.getElementById('login-btn');
@@ -519,7 +591,7 @@
         showToast(`Selamat datang, ${data.user.full_name}`);
         enterApp(data.user);
       } catch (err) {
-        showLoginError(err.message);
+        showAuthError('login-error', err.message);
         showToast(err.message, 'error');
       } finally {
         btn.disabled = false;
@@ -527,12 +599,41 @@
       }
     });
 
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAuthError('register-error');
+      const full_name = document.getElementById('register-fullname').value.trim();
+      const username = document.getElementById('register-username').value.trim();
+      const role = document.getElementById('register-role').value;
+      const password = document.getElementById('register-password').value;
+      const btn = document.getElementById('register-btn');
+      btn.disabled = true;
+      btn.textContent = 'Mendaftarkan...';
+
+      try {
+        const data = await apiFetch('/api/register', {
+          method: 'POST',
+          body: JSON.stringify({ full_name, username, role, password })
+        });
+        showToast(`Akun ${data.user.username} berhasil dibuat. Silakan login.`);
+        document.getElementById('register-form').reset();
+        switchAuthMode('login');
+        document.getElementById('login-username').value = data.user.username;
+        document.getElementById('login-password').value = '';
+      } catch (err) {
+        showAuthError('register-error', err.message);
+        showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Daftar Akun';
+      }
+    });
+
     async function logout() {
       await apiFetch('/api/logout', { method: 'POST' }).catch(() => {});
       currentUser = null;
       document.getElementById('login-password').value = '';
-      setPasswordVisible(false);
-      hideLoginError();
+      switchAuthMode('login');
       document.getElementById('app-view').classList.add('hidden');
       document.getElementById('login-view').classList.remove('hidden');
     }

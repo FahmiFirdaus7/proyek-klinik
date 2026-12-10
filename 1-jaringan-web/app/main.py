@@ -133,6 +133,13 @@ class LoginIn(BaseModel):
     password: str
 
 
+class RegisterIn(BaseModel):
+    username: str = Field(..., min_length=3, max_length=50)
+    password: str = Field(..., min_length=6, max_length=100)
+    full_name: str = Field(..., min_length=2, max_length=100)
+    role: str
+
+
 class PatientIn(BaseModel):
     medical_record_no: str = Field(..., min_length=3, max_length=20)
     nik: str = Field(..., min_length=16, max_length=16)
@@ -155,17 +162,71 @@ class DiagnosisIn(BaseModel):
 
 
 # ==================== ENDPOINTS: AUTH ====================
+@app.post("/api/register")
+def register(body: RegisterIn):
+    username = body.username.strip()
+    full_name = body.full_name.strip()
+    role = body.role.strip()
+
+    if not username or not full_name:
+        raise HTTPException(status_code=400, detail="Username dan nama lengkap wajib diisi")
+    if role not in ("pendaftaran", "medis"):
+        raise HTTPException(status_code=400, detail="Role harus 'pendaftaran' atau 'medis'")
+
+    password_hash = bcrypt.hashpw(body.password.encode(), bcrypt.gensalt()).decode()
+
+    if MOCK_DB:
+        if any(u["username"] == username for u in MOCK_STORE["users"]):
+            raise HTTPException(status_code=400, detail="Username sudah terdaftar")
+        new_id = max([u["id"] for u in MOCK_STORE["users"]], default=0) + 1
+        new_user = {
+            "id": new_id,
+            "username": username,
+            "password_hash": password_hash,
+            "full_name": full_name,
+            "role": role,
+        }
+        MOCK_STORE["users"].append(new_user)
+        return {
+            "user": {
+                "id": new_user["id"],
+                "username": new_user["username"],
+                "full_name": new_user["full_name"],
+                "role": new_user["role"],
+            }
+        }
+
+    try:
+        with get_db_conn() as conn, conn.cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO users (username, password_hash, full_name, role)
+                VALUES (%s, %s, %s, %s)
+                RETURNING id, username, full_name, role
+                """,
+                (username, password_hash, full_name, role),
+            )
+            created = cur.fetchone()
+            conn.commit()
+            return {"user": dict(created)}
+    except psycopg2.errors.UniqueViolation:
+        raise HTTPException(status_code=400, detail="Username sudah terdaftar")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Gagal mendaftarkan akun: {e}")
+
+
 @app.post("/api/login")
 def login(body: LoginIn, response: Response):
+    username = body.username.strip()
     user_row = None
     if MOCK_DB:
-        user_row = next((u for u in MOCK_STORE["users"] if u["username"] == body.username), None)
+        user_row = next((u for u in MOCK_STORE["users"] if u["username"] == username), None)
     else:
         try:
             with get_db_conn() as conn, conn.cursor() as cur:
                 cur.execute(
                     "SELECT id, username, password_hash, full_name, role FROM users WHERE username = %s",
-                    (body.username,),
+                    (username,),
                 )
                 user_row = cur.fetchone()
         except Exception as e:
