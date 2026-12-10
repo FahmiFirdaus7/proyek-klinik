@@ -1,0 +1,2 @@
+# Salin ke /etc/default/prometheus-node-exporter
+ARGS="--web.listen-address=127.0.0.1:9100 --collector.textfile.directory=/var/lib/prometheus/node-exporter"

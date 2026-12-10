@@ -1,0 +1,13 @@
+# Untuk demo, alert cukup terlihat di UI Alertmanager/Prometheus dan Grafana.
+# Opsional: ganti receiver di bawah dengan email/webhook bila diperlukan.
+route:
+  receiver: default
+  group_by: [alertname, instance]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 4h
+
+receivers:
+  - name: default
+    # webhook_configs:
+    #   - url: "http://127.0.0.1:5001/"

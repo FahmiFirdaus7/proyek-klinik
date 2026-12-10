@@ -1,0 +1,4 @@
+# Salin ke /etc/cron.d/klinik-backup (tanpa ekstensi). Jalan setiap hari 02:00.
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+0 2 * * * root /usr/local/bin/backup-klinik.sh
