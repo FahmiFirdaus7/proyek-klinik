@@ -1,0 +1,11 @@
+anjani@srv-klinik-kel01:~$ date
+systemctl status postgresql --no-pager
+Fri Dec 11 12:52:52 UTC 2026
+● postgresql.service - PostgreSQL RDBMS
+     Loaded: loaded (/usr/lib/systemd/system/postgresql.service; enabled; preset: enabled)
+     Active: active (exited) since Wed 2026-12-02 19:13:23 UTC; 1 week 1 day ago
+   Main PID: 72055 (code=exited, status=0/SUCCESS)
+        CPU: 2ms
+
+Dec 02 19:13:23 srv-klinik-kel01 systemd[1]: Starting postgresql.service - PostgreSQL RDBMS...
+Dec 02 19:13:23 srv-klinik-kel01 systemd[1]: Finished postgresql.service - PostgreSQL RDBMS.
