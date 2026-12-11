@@ -1,0 +1,44 @@
+anjani@srv-klinik-kel01:~$ sudo -u postgres psql -c "\du"
+                              List of roles
+ Role name  |                         Attributes
+------------+------------------------------------------------------------
+ app_klinik |
+ postgres   | Superuser, Create role, Create DB, Replication, Bypass RLS
+ anjani@srv-klinik-kel01:~$ sudo -u postgres psql -c "\l"
+                                                     List of databases
+    Name    |  Owner   | Encoding | Locale Provider | Collate |  Ctype  | ICU Locale | ICU Rules |   Access privileges
+------------+----------+----------+-----------------+---------+---------+------------+-----------+-----------------------
+ app_klinik | postgres | UTF8     | libc            | C.UTF-8 | C.UTF-8 |            |           | postgres=CTc/postgres+
+            |          |          |                 |         |         |            |           | app_klinik=c/postgres
+ postgres   | postgres | UTF8     | libc            | C.UTF-8 | C.UTF-8 |            |           |
+ template0  | postgres | UTF8     | libc            | C.UTF-8 | C.UTF-8 |            |           | =c/postgres          +
+            |          |          |                 |         |         |            |           | postgres=CTc/postgres
+ template1  | postgres | UTF8     | libc            | C.UTF-8 | C.UTF-8 |            |           | =c/postgres          +
+            |          |          |                 |         |         |            |           | postgres=CTc/postgres
+(4 rows)
+
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+~
+(END)
