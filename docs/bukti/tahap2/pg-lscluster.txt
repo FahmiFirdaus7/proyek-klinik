@@ -1,0 +1,5 @@
+anjani@srv-klinik-kel01:~$ date
+pg_lsclusters
+Fri Dec 11 12:13:34 UTC 2026
+Ver Cluster Port Status Owner    Data directory              Log file
+16  main    5432 online postgres /var/lib/postgresql/16/main /var/log/postgresql/postgresql-16-main.log
