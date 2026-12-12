@@ -1,0 +1,4 @@
+anjani@srv-klinik-kel01:~$ echo | openssl s_client -connect 127.0.0.1:443 -servername kel01.lab 2>/dev/null | grep -Ei "protocol|subject|issuer|verify"
+subject=C = ID, ST = Yogyakarta, L = Sleman, O = Klinik Pratama Kel01, OU = IT, CN = kel01.lab
+issuer=C = ID, ST = Yogyakarta, L = Sleman, O = Klinik Pratama Kel01, OU = IT, CN = kel01.lab
+Verify return code: 18 (self-signed certificate)
