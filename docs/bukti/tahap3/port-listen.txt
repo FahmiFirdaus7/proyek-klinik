@@ -1,0 +1,4 @@
+anjani@srv-klinik-kel01:~$ sudo ss -tlnp | grep -E ':80|:443'
+LISTEN 0      511                             0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=337280,fd=5),("nginx",pid=337279,fd=5),("nginx",pid=337278,fd=5))
+LISTEN 0      511                             0.0.0.0:443       0.0.0.0:*    users:(("nginx",pid=337280,fd=6),("nginx",pid=337279,fd=6),("nginx",pid=337278,fd=6))
+LISTEN 0      2048                          127.0.0.1:8000      0.0.0.0:*    users:(("uvicorn",pid=421712,fd=6))
