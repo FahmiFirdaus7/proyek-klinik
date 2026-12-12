@@ -1,0 +1,13 @@
+anjani@srv-klinik-kel01:~$ systemctl status nginx --no-pager -n 0
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-10 06:31:51 UTC; 2 days ago
+       Docs: man:nginx(8)
+   Main PID: 337278 (nginx)
+      Tasks: 3 (limit: 3853)
+     Memory: 6.8M (peak: 7.3M)
+        CPU: 3.803s
+     CGroup: /system.slice/nginx.service
+             ├─337278 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             ├─337279 "nginx: worker process"
+             └─337280 "nginx: worker process"
