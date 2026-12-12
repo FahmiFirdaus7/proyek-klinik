@@ -1,0 +1,35 @@
+anjani@srv-klinik-kel01:~$ ls -l /etc/nginx/sites-enabled/
+cat /etc/nginx/sites-enabled/*
+total 0
+lrwxrwxrwx 1 root root 36 Nov 30 20:02 kel01.lab -> /etc/nginx/sites-available/kel01.lab
+server {
+    listen 80;
+    server_name kel01.lab www.kel01.lab daftar.kel01.lab;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name kel01.lab www.kel01.lab daftar.kel01.lab;
+
+    ssl_certificate /etc/nginx/ssl/kel01.lab.crt;
+    ssl_certificate_key /etc/nginx/ssl/kel01.lab.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+
+    root /opt/klinik/web/portal;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
