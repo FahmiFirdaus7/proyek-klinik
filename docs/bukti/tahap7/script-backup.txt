@@ -1,0 +1,5 @@
+anjani@srv-klinik-kel01:~$ls -lah /opt/klinik/monitoring-backupp
+total 12K
+drwxrwsr-x 3 root  klinik-team 4.0K Dec 10 15:14 .
+drwxrwsr-x 7 root  klinik-team 4.0K Nov 30 19:51 ..
+drwx---rwx 6 fahmi klinik-team 4.0K Dec 10 16:10 4-monitoring-backup
