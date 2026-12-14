@@ -1,3 +1,7 @@
 anjani@srv-klinik-kel01:~$ sudo pdbedit -L
 user_admin1:1006:
 user_medis1:1007:
+
+anjani@srv-klinik-kel01:~$ getent group administrasi medis
+administrasi:x:1006:user_admin1
+medis:x:1007:user_medis1
