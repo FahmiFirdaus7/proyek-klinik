@@ -1,0 +1,53 @@
+anjani@srv-klinik-kel01:~$ systemctl status prometheus grafana-server prometheus-node-exporter --no-pager -n 0
+● prometheus.service - Monitoring system and time series database
+     Loaded: loaded (/usr/lib/systemd/system/prometheus.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-12-14 13:31:06 UTC; 3h 25min ago
+       Docs: https://prometheus.io/docs/introduction/overview/
+             man:prometheus(1)
+   Main PID: 1153 (prometheus)
+      Tasks: 8 (limit: 3853)
+     Memory: 118.6M (peak: 144.0M)
+        CPU: 9.448s
+     CGroup: /system.slice/prometheus.service
+             └─1153 /usr/bin/prometheus --web.listen-address=127.0.0.1:9090
+
+● grafana-server.service - Grafana instance
+     Loaded: loaded (/usr/lib/systemd/system/grafana-server.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-12-14 13:31:08 UTC; 3h 25min ago
+       Docs: http://docs.grafana.org
+   Main PID: 1409 (grafana)
+      Tasks: 126 (limit: 3853)
+     Memory: 1.1G (peak: 1.2G)
+        CPU: 1min 30.511s
+     CGroup: /system.slice/grafana-server.service
+             ├─1409 /usr/share/grafana/bin/grafana server --config=/etc/grafana/grafana.ini --pidfile=/run/grafana/graf…
+             ├─1490 /var/lib/grafana/plugins/grafana-postgresql-datasource/gpx_grafana_postgresql_datasource_linux_amd64
+             ├─1498 /var/lib/grafana/plugins-bundled/cloudwatch/gpx_grafana_cloudwatch_datasource_linux_amd64
+             ├─1505 /var/lib/grafana/plugins-bundled/elasticsearch/gpx_grafana_elasticsearch_datasource_linux_amd64
+             ├─1513 /var/lib/grafana/plugins-bundled/grafana-azure-monitor-datasource/gpx_grafana-azure-monitor-datasou…
+             ├─1520 /var/lib/grafana/plugins-bundled/grafana-pyroscope-datasource/gpx_grafana-pyroscope-datasource_linu…
+             ├─1526 /var/lib/grafana/plugins-bundled/influxdb/gpx_grafana_influxdb_datasource_linux_amd64
+             ├─1534 /var/lib/grafana/plugins-bundled/jaeger/gpx_grafana-jaeger-datasource_linux_amd64
+             ├─1541 /var/lib/grafana/plugins-bundled/loki/gpx_grafana-loki-datasource_linux_amd64
+             ├─1548 /var/lib/grafana/plugins-bundled/mssql/gpx_grafana-mssql-datasource_linux_amd64
+             ├─1555 /var/lib/grafana/plugins-bundled/mysql/gpx_grafana-mysql-datasource_linux_amd64
+             ├─1562 /var/lib/grafana/plugins-bundled/opentsdb/gpx_grafana-opentsdb-datasource_linux_amd64
+             ├─1568 /var/lib/grafana/plugins-bundled/prometheus/gpx_grafana-prometheus-datasource_linux_amd64
+             ├─1575 /var/lib/grafana/plugins-bundled/stackdriver/gpx_grafana_cloudmonitoring_datasource_linux_amd64
+             ├─1582 /var/lib/grafana/plugins-bundled/tempo/gpx_grafana-tempo-datasource_linux_amd64
+             └─1588 /var/lib/grafana/plugins-bundled/zipkin/gpx_grafana-zipkin-datasource_linux_amd64
+
+● prometheus-node-exporter.service - Prometheus exporter for machine metrics
+     Loaded: loaded (/usr/lib/systemd/system/prometheus-node-exporter.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-12-14 13:31:04 UTC; 3h 25min ago
+       Docs: https://github.com/prometheus/node_exporter
+   Main PID: 765 (prometheus-node)
+      Tasks: 5 (limit: 3853)
+     Memory: 23.3M (peak: 24.1M)
+        CPU: 44.173s
+     CGroup: /system.slice/prometheus-node-exporter.service
+             └─765 /usr/bin/prometheus-node-exporter
+anjani@srv-klinik-kel01:~$ ss -tln | grep -E ':9090|:9100|:3000'
+LISTEN 0      4096                          127.0.0.1:9090      0.0.0.0:*
+LISTEN 0      4096                                  *:3000            *:*
+LISTEN 0      4096                                  *:9100            *:*
