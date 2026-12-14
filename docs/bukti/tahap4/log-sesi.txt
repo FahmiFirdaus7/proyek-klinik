@@ -1,0 +1,11 @@
+anjani@srv-klinik-kel01:~$ sudo journalctl -u smbd --no-pager -n 60 | grep -i 'session' | tail -n 10
+Dec 10 21:42:41 srv-klinik-kel01 smbd[369570]: pam_unix(samba:session): session opened for user user_admin1(uid=1006) by (uid=0)
+Dec 10 21:42:41 srv-klinik-kel01 smbd[369570]: pam_unix(samba:session): session closed for user user_admin1
+Dec 10 21:43:03 srv-klinik-kel01 smbd[369574]: pam_unix(samba:session): session opened for user user_medis1(uid=1007) by (uid=0)
+Dec 10 21:43:03 srv-klinik-kel01 smbd[369574]: pam_unix(samba:session): session closed for user user_medis1
+Dec 10 21:45:15 srv-klinik-kel01 smbd[369662]: pam_unix(samba:session): session opened for user user_medis1(uid=1007) by (uid=0)
+Dec 10 21:45:15 srv-klinik-kel01 smbd[369662]: pam_unix(samba:session): session closed for user user_medis1
+Dec 11 14:57:26 srv-klinik-kel01 smbd[394884]: pam_unix(samba:session): session opened for user user_medis1(uid=1007) by (uid=0)
+Dec 11 14:57:26 srv-klinik-kel01 smbd[394884]: pam_unix(samba:session): session closed for user user_medis1
+Dec 11 14:57:36 srv-klinik-kel01 smbd[394887]: pam_unix(samba:session): session opened for user user_admin1(uid=1006) by (uid=0)
+Dec 11 14:57:36 srv-klinik-kel01 smbd[394887]: pam_unix(samba:session): session closed for user user_admin1
