@@ -1,0 +1,5 @@
+anjani@srv-klinik-kel01:~$ sudo sshd -T | grep -Ei '^(passwordauthentication|pubkeyauthentication|permitrootlogin|port) '
+port 22
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
