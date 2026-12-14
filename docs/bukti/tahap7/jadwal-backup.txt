@@ -1,0 +1,22 @@
+anjani@srv-klinik-kel01:~$ crontab -l
+sudo crontab -l
+ls -l /etc/cron.d /etc/cron.daily
+systemctl list-timers --all --no-pager | grep -iE 'backup|NEXT'
+no crontab for anjani
+no crontab for root
+/etc/cron.d:
+total 12
+-rw-r--r-- 1 root root 201 Apr  8  2024 e2scrub_all
+-rw-r--r-- 1 root root 209 Dec 10 16:28 klinik-backup
+-rw-r--r-- 1 root root 396 Jan  9  2024 sysstat
+
+/etc/cron.daily:
+total 24
+-rwxr-xr-x 1 root root  376 Jul 29 14:09 apport
+-rwxr-xr-x 1 root root 1478 Mar 22  2024 apt-compat
+-rwxr-xr-x 1 root root  123 Feb  5  2024 dpkg
+-rwxr-xr-x 1 root root  377 Apr  8  2024 logrotate
+-rwxr-xr-x 1 root root 1395 Mar 29  2024 man-db
+-rwxr-xr-x 1 root root  518 Jan  9  2024 sysstat
+NEXT                            LEFT LAST                              PASSED UNIT                                             ACTIVATES
+Tue 2026-12-15 00:00:00 UTC       6h Mon 2026-12-14 13:31:06 UTC 3h 35min ago dpkg-db-backup.timer                             dpkg-db-backup.service
