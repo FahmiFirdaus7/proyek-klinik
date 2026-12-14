@@ -7,3 +7,12 @@ klinik-vps | DiskUsageHigh | alerting | inactive
 klinik-vps | CpuUsageHigh | alerting | inactive
 klinik-vps | InstanceDown | alerting | inactive
 klinik-vps | BackupTerlambat | alerting | firing
+
+anjani@srv-klinik-kel01:~$ curl -s http://127.0.0.1:9090/api/v1/alerts | python3 -c '
+import sys, json
+a = json.load(sys.stdin)["data"]["alerts"]
+print("jumlah alert aktif:", len(a))
+for x in a:
+    print(x["labels"].get("alertname"), x["state"])'
+jumlah alert aktif: 1
+BackupTerlambat firing
