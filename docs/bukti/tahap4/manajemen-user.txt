@@ -1,0 +1,3 @@
+anjani@srv-klinik-kel01:~$ sudo pdbedit -L
+user_admin1:1006:
+user_medis1:1007:
