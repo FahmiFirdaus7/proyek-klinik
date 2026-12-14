@@ -1,0 +1,25 @@
+anjani@srv-klinik-kel01:~$ sudo fail2ban-client status
+sudo fail2ban-client status sshd
+sudo sh -c "zgrep -h ' Ban ' /var/log/fail2ban.log* | tail -n 10"
+Status
+|- Number of jail:      1
+`- Jail list:   sshd
+Status for the jail: sshd
+|- Filter
+|  |- Currently failed: 1
+|  |- Total failed:     8
+|  `- Journal matches:  _SYSTEMD_UNIT=sshd.service + _COMM=sshd
+`- Actions
+   |- Currently banned: 1
+   |- Total banned:     1
+   `- Banned IP list:   74.225.156.91
+2026-12-05 12:26:09,955 fail2ban.actions        [92697]: NOTICE  [sshd] Ban 2.57.122.164
+2026-12-05 12:43:42,410 fail2ban.actions        [92697]: NOTICE  [sshd] Ban 2.57.122.164
+2026-12-05 13:01:33,078 fail2ban.actions        [92697]: NOTICE  [sshd] Ban 2.57.122.164
+2026-12-05 13:19:30,745 fail2ban.actions        [92697]: NOTICE  [sshd] Ban 2.57.122.164
+2026-12-05 13:38:03,420 fail2ban.actions        [92697]: NOTICE  [sshd] Ban 2.57.122.164
+2026-12-05 13:56:55,093 fail2ban.actions        [92697]: NOTICE  [sshd] Ban 2.57.122.164
+2026-12-05 14:35:53,048 fail2ban.actions        [92697]: NOTICE  [sshd] Ban 2.57.122.164
+2026-12-05 18:28:29,630 fail2ban.actions        [92697]: NOTICE  [sshd] Ban 193.47.62.153
+2026-12-05 18:50:50,160 fail2ban.actions        [92697]: NOTICE  [sshd] Ban 193.47.62.153
+2026-12-05 19:23:02,010 fail2ban.actions        [92697]: NOTICE  [sshd] Ban 193.47.62.153
