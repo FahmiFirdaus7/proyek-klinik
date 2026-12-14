@@ -1,0 +1,17 @@
+anjani@srv-klinik-kel01:~$ systemctl status smbd --no-pager -n 0
+● smbd.service - Samba SMB Daemon
+     Loaded: loaded (/usr/lib/systemd/system/smbd.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-12-14 13:32:35 UTC; 3h 2min ago
+       Docs: man:smbd(8)
+             man:samba(7)
+             man:smb.conf(5)
+    Process: 1620 ExecCondition=/usr/share/samba/is-configured smb (code=exited, status=0/SUCCESS)
+   Main PID: 1622 (smbd)
+     Status: "smbd: ready to serve connections..."
+      Tasks: 3 (limit: 3853)
+     Memory: 14.1M (peak: 14.9M)
+        CPU: 219ms
+     CGroup: /system.slice/smbd.service
+             ├─1622 /usr/sbin/smbd --foreground --no-process-group
+             ├─1626 "smbd: notifyd" .
+             └─1627 "smbd: cleanupd "
