@@ -1,0 +1,6 @@
+anjani@srv-klinik-kel01:~$  curl -s http://127.0.0.1:9090/api/v1/targets | python3 -c '
+import sys, json
+for t in json.load(sys.stdin)["data"]["activeTargets"]:
+    print(t["labels"].get("job"), t["scrapeUrl"], t["health"])'
+node http://127.0.0.1:9100/metrics up
+prometheus http://127.0.0.1:9090/metrics up
