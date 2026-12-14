@@ -1,0 +1,9 @@
+anjani@srv-klinik-kel01:~$ curl -s http://127.0.0.1:9090/api/v1/rules | python3 -c '
+import sys, json
+for g in json.load(sys.stdin)["data"]["groups"]:
+    for r in g["rules"]:
+        print(g["name"], "|", r["name"], "|", r["type"], "|", r.get("state", "-"))'
+klinik-vps | DiskUsageHigh | alerting | inactive
+klinik-vps | CpuUsageHigh | alerting | inactive
+klinik-vps | InstanceDown | alerting | inactive
+klinik-vps | BackupTerlambat | alerting | firing
